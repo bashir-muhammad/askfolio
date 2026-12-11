@@ -232,6 +232,7 @@ const InputBox = () => {
               className="ml-0.5"
               checked={webSearchEnabled}
               onCheckedChange={setWebSearchEnabled}
+              disabled={true}
             />
           </Label>
 
