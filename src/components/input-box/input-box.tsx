@@ -45,10 +45,9 @@ const InputBox = () => {
   const [isSending, setIsSending] = useState(false);
   const activeRequestController = useRef<AbortController | null>(null);
   const selectedModelName =
-    CHAT_MODEL_PROVIDERS
-      .flatMap((provider) => provider.models)
-      .find((providerModel) => providerModel.id === model)?.name ??
-    CHAT_MODEL_PROVIDERS[0].models[0].name;
+    CHAT_MODEL_PROVIDERS.flatMap((provider) => provider.models).find(
+      (providerModel) => providerModel.id === model,
+    )?.name ?? CHAT_MODEL_PROVIDERS[0].models[0].name;
   const remainingGuestChats = Math.max(GUEST_CHAT_LIMIT - guestChatsUsed, 0);
   const guestLimitReached =
     status === "unauthenticated" && guestChatsUsed >= GUEST_CHAT_LIMIT;
@@ -253,23 +252,20 @@ const InputBox = () => {
               <DropdownMenuContent align="start">
                 <DropdownMenuRadioGroup value={model} onValueChange={setModel}>
                   {CHAT_MODEL_PROVIDERS.map((provider) => (
-                    <>
-                      <DropdownMenuGroup>
-                        <DropdownMenuLabel className="sr-only">
-                          {provider.name}
-                        </DropdownMenuLabel>
-                        {provider.models.map((model) => (
-                          <>
-                            <DropdownMenuRadioItem
-                              value={model.id}
-                              closeOnClick
-                            >
-                              {model.name}
-                            </DropdownMenuRadioItem>
-                          </>
-                        ))}
-                      </DropdownMenuGroup>
-                    </>
+                    <DropdownMenuGroup key={provider.name}>
+                      <DropdownMenuLabel className="sr-only">
+                        {provider.name}
+                      </DropdownMenuLabel>
+                      {provider.models.map((model) => (
+                        <DropdownMenuRadioItem
+                          key={model.id}
+                          value={model.id}
+                          closeOnClick
+                        >
+                          {model.name}
+                        </DropdownMenuRadioItem>
+                      ))}
+                    </DropdownMenuGroup>
                   ))}
                 </DropdownMenuRadioGroup>
               </DropdownMenuContent>
